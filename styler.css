@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+.font-serif-title { 
+    font-family: 'Playfair Display', serif; 
+}
+.font-sans-clean { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+.no-scrollbar::-webkit-scrollbar { 
+    display: none; 
+}
+.no-scrollbar { 
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+}
+
+.card-image-filter {
+    filter: grayscale(1) contrast(1.2) brightness(0.86);
+    transition: filter 0.5s ease;
+}
+
+.carta-container {
+    background: radial-gradient(circle at 50% 12%, rgba(255, 255, 255, .08), transparent 31%), 
+                linear-gradient(180deg, #11100f 0%, #1b1917 46%, #030303 100%); 
+    box-shadow: 0 36px 92px rgba(0, 0, 0, .54);
+}

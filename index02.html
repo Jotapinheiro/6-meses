@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vinda — Um espaço para nós dois</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+        
+        .font-sans-clean { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif-title { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-[#030303] flex items-center justify-center min-h-screen p-4 font-sans-clean selection:bg-white/10 selection:text-white overflow-hidden">
+
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.01] to-transparent pointer-events-none"></div>
+
+    <div class="w-full max-w-[360px] text-center space-y-8 relative z-10">
+        
+        <div class="space-y-3">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/[0.02] border border-white/10 text-amber-200/60 animate-pulse">
+                <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+            </div>
+            <h1 class="text-2xl font-serif-title font-bold tracking-tight text-[#f2efe8]">
+                Um espaço para nós dois
+            </h1>
+            <p class="text-xs text-white/40 tracking-wide">
+                Insira a senha para destravar as memórias
+            </p>
+        </div>
+
+        <div class="space-y-3">
+            <input 
+                type="password" 
+                id="gate-password" 
+                placeholder="••••••••" 
+                class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-center text-sm font-bold tracking-widest text-white placeholder-white/20 focus:outline-none focus:border-amber-200/40 focus:ring-1 focus:ring-amber-200/40 transition-all"
+            >
+            <button 
+                type="button" 
+                id="btn-enter" 
+                class="w-full bg-[#f2efe8] hover:bg-[#c7c2ba] disabled:bg-neutral-800 disabled:text-white/20 text-black font-bold text-xs uppercase tracking-widest py-3 rounded-xl transition-all duration-300 transform active:scale-[0.98]"
+            >
+                Entrar no nosso mundo
+            </button>
+            
+            <p id="error-msg" class="text-xs text-red-400 font-bold tracking-wide pt-1 hidden"></p>
+            <p id="lockout-msg" class="text-xs text-amber-200/60 font-semibold tracking-wide pt-1 hidden"></p>
+        </div>
+
+        <div class="pt-6 border-t border-white/5 space-y-2">
+            <p class="text-[10px] text-white/50 font-bold uppercase tracking-widest px-2 leading-relaxed">
+                A SENHA ERA LIBERADA ESSE HORARIO, POR ENQUANTO TENTE ACERTA ATAL LA CASO CONSIGA SERA DESBLOQUEADO
+            </p>
+            <div id="countdown-midnight" class="text-xl font-mono font-bold tracking-widest text-amber-200/90">
+                00:00:00
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ativar ícones automaticamente
+        lucide.createIcons();
+
+        const passwordInput = document.getElementById('gate-password');
+        const enterBtn = document.getElementById('btn-enter');
+        const errorMsg = document.getElementById('error-msg');
+        const lockoutMsg = document.getElementById('lockout-msg');
+        const countdownElement = document.getElementById('countdown-midnight');
+
+        let attempts = 0;
+        let isLockedOut = false;
+
+        // ==========================================
+        // CONTROLE DE VALIDAÇÃO (DIRECIONAMENTO INCLUSO)
+        // ==========================================
+        function checkPassword() {
+            if (isLockedOut) return;
+
+            // Validação com a nova senha secreta
+            if (passwordInput.value.trim() === "HelloKitty1950") {
+                errorMsg.classList.add('hidden');
+                
+                // Redireciona para o arquivo index.html da carta
+                window.location.href = "index01.html"; 
+            } else {
+                attempts++;
+                passwordInput.value = "";
+                passwordInput.focus();
+
+                if (attempts >= 3) {
+                    startLockout(60); // Bloqueia por 60 segundos
+                } else {
+                    errorMsg.innerText = "SENHA ERRADA, PEÇA A SENHA AO CRIADOR";
+                    errorMsg.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Bloqueio temporário estilo iPhone
+        function startLockout(seconds) {
+            isLockedOut = true;
+            attempts = 0; 
+            errorMsg.classList.add('hidden');
+            lockoutMsg.classList.remove('hidden');
+            
+            passwordInput.disabled = true;
+            enterBtn.disabled = true;
+
+            let timeLeft = seconds;
+            lockoutMsg.innerText = `Acesso desativado. Tente de novo em ${timeLeft}s`;
+
+            const lockoutInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(lockoutInterval);
+                    isLockedOut = false;
+                    lockoutMsg.classList.add('hidden');
+                    passwordInput.disabled = false;
+                    enterBtn.disabled = false;
+                    passwordInput.focus();
+                } else {
+                    lockoutMsg.innerText = `Acesso desativado. Tente de novo em ${timeLeft}s`;
+                }
+            }, 1000);
+        }
+
+        enterBtn.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // ==========================================
+        // TEMPORIZADOR ATÉ MEIA-NOITE
+        // ==========================================
+        function updateMidnightCountdown() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0); 
+
+            const diff = midnight - now;
+
+            // Se der meia-noite, entra direto sem senha
+            if (diff <= 0) {
+                countdownElement.innerText = "00:00:00";
+                window.location.href = "index.html";
+                return;
+            }
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const hDisplay = hours.toString().padStart(2, '0');
+            const mDisplay = minutes.toString().padStart(2, '0');
+            const sDisplay = seconds.toString().padStart(2, '0');
+
+            countdownElement.innerText = `${hDisplay}:${mDisplay}:${sDisplay}`;
+        }
+
+        setInterval(updateMidnightCountdown, 1000);
+        updateMidnightCountdown();
+    </script>
+</body>
+</html>

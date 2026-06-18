@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu e você para sempre — Ana Beatriz</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+    <link rel="stylesheet" href="styler.css">
+</head>
+<body class="bg-[#030303] flex items-center justify-center min-h-screen p-2 sm:p-6 font-sans-clean selection:bg-white/10 selection:text-white">
+
+    <div id="youtube-player" class="hidden"></div>
+
+    <div class="carta-container w-full max-w-[460px] rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden relative border border-[#f5f5f4]/15">
+        
+        <div class="p-5 sm:p-6 space-y-8 text-[#f2efe8]">
+            
+            <header class="text-center pt-4">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[rgba(220,216,207,0.68)] mb-2">Para Ana Beatriz</p>
+                <h1 class="text-3xl sm:text-4xl font-serif-title font-bold tracking-tight text-[#f2efe8] leading-tight">
+                    Eu e você para sempre
+                </h1>
+            </header>
+
+            <section class="grid grid-cols-3 gap-2 rounded-2xl overflow-hidden bg-black/20 p-2 border border-white/5">
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 1" class="w-full h-full object-cover card-image-filter cursor-pointer" src="01.jpeg">
+                </div>
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 2" class="w-full h-full object-cover card-image-filter cursor-pointer" src="02.jpeg">
+                </div>
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 3" class="w-full h-full object-cover card-image-filter cursor-pointer" src="03.jpeg">
+                </div>
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 4" class="w-full h-full object-cover card-image-filter cursor-pointer" src="04.jpeg">
+                </div>
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 5" class="w-full h-full object-cover card-image-filter cursor-pointer" src="05.jpeg">
+                </div>
+                <div class="aspect-square bg-neutral-900 rounded-lg overflow-hidden relative">
+                    <img alt="Foto 6" class="w-full h-full object-cover card-image-filter cursor-pointer" src="06.jpeg">
+                </div>
+            </section>
+
+            <section class="bg-black/40 border border-white/10 rounded-2xl p-3 flex items-center gap-4 backdrop-blur-sm">
+                <button type="button" id="playButton" class="w-12 h-12 rounded-full bg-neutral-800 border border-white/20 flex items-center justify-center shrink-0 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-neutral-900/60 flex items-center justify-center z-10 transition-colors group-hover:bg-neutral-900/40">
+                        <i id="playIcon" data-lucide="play" class="w-4 h-4 fill-white text-white translate-x-[1px]"></i>
+                    </div>
+                    <img class="w-full h-full object-cover opacity-40" alt="Capa" src="https://img.youtube.com/vi/njLLuEWCTAU/hqdefault.jpg">
+                </button>
+                <div class="flex-1 min-w-0">
+                    <p id="musicStatus" class="text-[10px] uppercase font-bold tracking-wider text-amber-200/70 mb-0.5">Carregando...</p>
+                    <strong class="block text-xs font-semibold text-[#f2efe8] truncate">
+                        Natanzinho Lima - Amor de Copo - DVD Na Liga Em Sampa
+                    </strong>
+                    <div class="w-full bg-white/10 h-[3px] rounded-full mt-2 overflow-hidden">
+                        <div id="progressBar" class="bg-[#c7c2ba] h-full w-[0%] transition-all duration-300"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-gradient-to-b from-white/[0.02] to-transparent border border-white/5 rounded-3xl p-6 relative">
+                <div class="absolute top-4 left-4 text-3xl font-serif text-white/10 select-none">“</div>
+                <p class="text-[14px] leading-relaxed text-[rgba(220,216,207,0.85)] font-medium text-justify whitespace-pre-line px-1">
+                    feliz 6 meses de namoro, meu amor!
+                    a gente não piscou e, when fomos ver, estamos aqui, completando meio ano juntos! meio com, faz ainda com aquele sentimento do amor e da paixão do primeiro dia! meu amor, que privilégio tão grande foi te encontrar nessa vida! esses seis meses ao seu lado foram mágico e cheio de aprendizado. vejo sua paciência, seu amor e seu carinho em cada pequeno gesto seu! e eu não tenho como agradecer o suficiente por Deus ter colocado na minha vida!
+                    espero que a gente ainda comemore essa data por muitos outros meses de anos, e que nosso amor sobreviva a todas as tempestades que possam surgir pelo caminho!
+                    eu te amo demais digo meu amor! para sempre;
+                </p>
+                <div class="mt-4 text-right">
+                    <span class="text-xs font-serif-title italic text-[#c7c2ba] border-t border-white/10 pt-2 inline-block min-w-[60px]">— Jota</span>
+                </div>
+            </section>
+
+            <section class="bg-black/30 border border-white/10 rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+                <div class="sm:w-1/3 min-h-[100px] bg-neutral-800 relative flex items-center justify-center shrink-0">
+                    <span class="absolute z-10 text-[10px] font-bold tracking-widest text-white/70 uppercase bg-black/40 px-2 py-0.5 rounded backdrop-blur-sm">永恒</span>
+                    <img class="w-full h-full object-cover card-image-filter cursor-pointer" alt="Tempo" src="07.jpeg">
+                </div>
+                <div class="p-4 flex-1">
+                    <h2 class="text-base font-bold text-[#f2efe8]">Jota e Ana Beatriz</h2>
+                    <span class="text-[10px] uppercase tracking-wider text-[rgba(220,216,207,0.6)] font-semibold block mb-3">Juntos desde 19/12/2025</span>
+                    
+                    <div class="grid grid-cols-3 gap-y-2 gap-x-1 text-center bg-black/20 p-2 rounded-xl border border-white/5">
+                        <div><p id="calc-years" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Anos</span></div>
+                        <div><p id="calc-months" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Meses</span></div>
+                        <div><p id="calc-days" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Dias</span></div>
+                        <div><p id="calc-hours" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Horas</span></div>
+                        <div><p id="calc-minutes" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Min</span></div>
+                        <div><p id="calc-seconds" class="text-sm font-bold text-white">0</p><span class="text-[9px] uppercase text-white/40 font-bold block">Seg</span></div>
+                    </div>
+                    
+                    <small class="inline-flex items-center gap-1.5 mt-2.5 text-[9px] font-bold uppercase tracking-wider text-white/40">
+                        <i data-lucide="clock-3" class="w-3 h-3"></i> Desde as 19:00
+                    </small>
+                </div>
+            </section>
+
+            <section class="bg-black/50 border border-white/5 rounded-2xl overflow-hidden dynamic-section">
+                <div class="h-44 relative flex items-end p-4">
+                    <img class="absolute inset-0 w-full h-full object-cover brightness-[0.7] contrast-[1.1]" alt="NASA" src="MontesCaucasusCopie1024.png">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    
+                    <div class="relative z-10 w-full">
+                        <span class="text-[9px] font-bold uppercase tracking-widest bg-white/20 text-white px-2 py-0.5 rounded backdrop-blur-md mb-1.5 inline-block">
+                            NASA | 19/12/2025
+                        </span>
+                        <h3 class="text-base font-bold text-[#f2efe8] leading-snug">Longas Sombras dos Montes Cáucaso</h3>
+                        <button type="button" id="toggle-cosmic-story" class="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-amber-200/80 hover:text-white transition-colors">
+                            <span>Ver a história cósmica</span> <i id="cosmic-chevron" data-lucide="chevron-down" class="w-3 h-3 transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="cosmic-story-content" class="hidden p-5 bg-black/40 text-[13px] leading-relaxed text-[rgba(220,216,207,0.8)] text-justify border-t border-white/5 font-medium transition-all duration-300">
+                    No mesmo dia em que o nosso 'para sempre' começou aqui na Terra, o universo registrava as longas sombras dos Montes Cáucaso banhadas pela luz solar na Lua. Assim como a gravidade mantém a Lua ligada à Terra e o Sol projeta sua luz no relevo mais distante, o destino cruzou nossos caminhos no momento exato. Duas realidades que se uniram sob o mesmo céu, provando que o nosso amor já estava escrito entre as estrelas.
+                </div>
+
+                <p class="bg-black/30 text-center py-1.5 text-[9px] uppercase font-bold tracking-widest text-white/30 border-t border-white/5">
+                    Imagem astronômica do dia
+                </p>
+            </section>
+
+            <footer class="flex items-center justify-center gap-2 pt-2 text-white/20 select-none">
+                <span class="text-[10px] font-bold tracking-widest uppercase">JOTA DEV</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden flex-col items-center justify-center p-4 backdrop-blur-md transition-all duration-300">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-white/70 hover:text-white p-2 rounded-full bg-white/5 border border-white/10 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="relative max-w-4xl w-full h-[70vh] flex items-center justify-center">
+            <button id="prev-lightbox" class="absolute left-2 sm:-left-16 text-white/70 hover:text-white p-3 rounded-full bg-black/40 border border-white/5 transition-colors z-10">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+
+            <img id="lightbox-img" src="" alt="Foto Ampliada" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl select-none">
+
+            <button id="next-lightbox" class="absolute right-2 sm:-right-16 text-white/70 hover:text-white p-3 rounded-full bg-black/40 border border-white/5 transition-colors z-10">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <span id="lightbox-counter" class="mt-4 text-[10px] font-bold tracking-widest text-white/40 uppercase"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
